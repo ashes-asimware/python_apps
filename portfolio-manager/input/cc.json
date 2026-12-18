@@ -530,5 +530,12 @@
     "BITCOIN": 5720,
     "ETHEREUM": 7492,
     "CASH": 1260
+  },
+  {
+    "ENTEREDON": "12/18/2026",
+    "CATEGORY": "CRYPTOCURRENCY",
+    "BITCOIN": 5901,
+    "ETHEREUM": 8032,
+    "CASH": 1260
   }
 ]
