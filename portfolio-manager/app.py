@@ -228,9 +228,22 @@ def _form_state_from_request(form: Any) -> dict[str, dict[str, str]]:
     }
 
 
+def _today_entered_on() -> str:
+    return datetime.now().strftime("%m/%d/%Y")
+
+
+def _with_today_entered_on(
+    form_values: dict[str, dict[str, str]],
+) -> dict[str, dict[str, str]]:
+    today = _today_entered_on()
+    for section in form_values.values():
+        section["enteredon"] = today
+    return form_values
+
+
 @app.get("/")
 def index() -> str:
-    form_values = _form_state_from_last_records()
+    form_values = _with_today_entered_on(_form_state_from_last_records())
     return render_template(
         "index.html",
         form_values=form_values,
